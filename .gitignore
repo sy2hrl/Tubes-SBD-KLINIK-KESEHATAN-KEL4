@@ -1,0 +1,42 @@
+# rahasia (JANGAN di-push: memuat kunci enkripsi / sandi)
+.env
+akun_demo.csv
+akun.csv
+Query ROLE LAIN.sql
+NASKAH_VIDEO_DEMO.txt
+
+# berkas dosen & file sementara (bukan karya kelompok)
+Panduan_Tugas_Besar_SBD_v2.pdf
+Template_Laporan_Tugas_Besar_SBD.docx
+~$*.docx
+~$*.doc
+
+# lingkungan dan cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# data besar dan hasil generate
+**/out/
+*.csv
+*.dump
+*.sql.gz
+*.zip
+
+# bukan bagian kode
+SCREENSHOOT/
+backup_tampilan_lama/
+Panduan_Tugas_Besar_SBD.pdf
+
+# Tahap 4: hasil JMeter (besar, dibuat ulang dari .jtl)
+jmeter/hasil/
+jmeter/jmeter.log
+jmeter.log
+
+# Tahap 5: file backup berisi data (ukuran GB) - skrip di BACKUP/skrip/ tetap ikut
+BACKUP/salinan1_utama/
+BACKUP/salinan2_media_lain/
+BACKUP/salinan3_offsite/
+BACKUP/binlog/
+BACKUP/simulasi/*.sql

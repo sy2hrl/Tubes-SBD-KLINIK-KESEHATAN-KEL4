@@ -1,0 +1,243 @@
++-----------------------------------+
+| bagian                            |
++-----------------------------------+
+| 1. JUMLAH BARIS (SELECT COUNT(*)) |
++-----------------------------------+
++---------------+--------------+
+| tabel         | jumlah_baris |
++---------------+--------------+
+| spesialisasi  |           30 |
+| dokter        |         3000 |
+| diagnosa      |         3000 |
+| obat          |         3000 |
+| pasien        |       200000 |
+| pengguna      |           48 |
+| rekam_medis   |      5000000 |
+| resep         |      2944167 |
+| detail_resep  |      7805268 |
+| pembayaran    |      5000000 |
+| catatan_audit |         6930 |
++---------------+--------------+
++--------------------------------+---------+----------+----------+
+| Table                          | Op      | Msg_type | Msg_text |
++--------------------------------+---------+----------+----------+
+| klinik_kesehatan.spesialisasi  | analyze | status   | OK       |
+| klinik_kesehatan.dokter        | analyze | status   | OK       |
+| klinik_kesehatan.diagnosa      | analyze | status   | OK       |
+| klinik_kesehatan.obat          | analyze | status   | OK       |
+| klinik_kesehatan.pasien        | analyze | status   | OK       |
+| klinik_kesehatan.pengguna      | analyze | status   | OK       |
+| klinik_kesehatan.rekam_medis   | analyze | status   | OK       |
+| klinik_kesehatan.resep         | analyze | status   | OK       |
+| klinik_kesehatan.detail_resep  | analyze | status   | OK       |
+| klinik_kesehatan.pembayaran    | analyze | status   | OK       |
+| klinik_kesehatan.catatan_audit | analyze | status   | OK       |
++--------------------------------+---------+----------+----------+
++--------------------------------------+
+| bagian                               |
++--------------------------------------+
+| 2. UKURAN TABEL (information_schema) |
++--------------------------------------+
++---------------+---------+-----------+----------+
+| tabel         | data_mb | indeks_mb | total_mb |
++---------------+---------+-----------+----------+
+| detail_resep  |   516.0 |     309.4 |    825.3 |
+| rekam_medis   |   420.9 |     304.9 |    725.8 |
+| pembayaran    |   289.8 |     141.2 |    431.0 |
+| resep         |    92.6 |      38.6 |    131.2 |
+| pasien        |    45.6 |      29.2 |     74.7 |
+| catatan_audit |     1.5 |       0.3 |      1.8 |
+| dokter        |     0.3 |       0.2 |      0.4 |
+| obat          |     0.3 |       0.1 |      0.4 |
+| diagnosa      |     0.2 |       0.1 |      0.3 |
+| pengguna      |     0.0 |       0.0 |      0.0 |
+| spesialisasi  |     0.0 |       0.0 |      0.0 |
++---------------+---------+-----------+----------+
++-------------------+
+| total_database_gb |
++-------------------+
+|              2.14 |
++-------------------+
++-------------------------------+
+| bagian                        |
++-------------------------------+
+| 3. DATA YATIM (semua harus 0) |
++-------------------------------+
++------------------------------+--------+
+| pemeriksaan                  | jumlah |
++------------------------------+--------+
+| rekam_medis tanpa pasien     |      0 |
+| rekam_medis tanpa dokter     |      0 |
+| rekam_medis tanpa diagnosa   |      0 |
+| dokter tanpa spesialisasi    |      0 |
+| resep tanpa rekam_medis      |      0 |
+| detail_resep tanpa resep     |      0 |
+| detail_resep tanpa obat      |      0 |
+| pembayaran tanpa rekam_medis |      0 |
+| pembayaran tanpa kasir       |      0 |
+| pengguna dokter tanpa dokter |      0 |
++------------------------------+--------+
++-----------------------------------------------------------+
+| bagian                                                    |
++-----------------------------------------------------------+
+| 4. KONSISTENSI DATA (semua harus 0, kecuali dicatat lain) |
++-----------------------------------------------------------+
++------------------------------------------------+--------+
+| pemeriksaan                                    | jumlah |
++------------------------------------------------+--------+
+| pembayaran dengan total salah                  |      0 |
+| pembayaran dengan kasir bukan berperan kasir   |      0 |
+| resep tanpa baris detail                       |      0 |
+| kunjungan sebelum pasien terdaftar             |      0 |
+| lunas tetapi tanggal bayar kosong              |      0 |
+| jumlah pembayaran dikurangi jumlah rekam_medis |      0 |
++------------------------------------------------+--------+
++-----------------------------------------------------------------------------------+
+| bagian                                                                            |
++-----------------------------------------------------------------------------------+
+| 4b. KEUNIKAN DATA (semua harus 0, karena pemuatan massal mematikan unique_checks) |
++-----------------------------------------------------------------------------------+
++-------------------------------------+--------+
+| pemeriksaan                         | jumlah |
++-------------------------------------+--------+
+| duplikat nomor_kartu_pasien         |      0 |
+| duplikat nomor_ktp_hash             |      0 |
+| duplikat nomor STR dokter           |      0 |
+| duplikat kode_diagnosa              |      0 |
+| duplikat kode_obat                  |      0 |
+| duplikat nama_pengguna              |      0 |
+| duplikat resep per rekam_medis      |      0 |
+| duplikat pembayaran per rekam_medis |      0 |
+| obat ganda dalam satu resep         |      0 |
++-------------------------------------+--------+
++---------------------------------+
+| bagian                          |
++---------------------------------+
+| 5. SEBARAN DATA (tidak seragam) |
++---------------------------------+
++---------------------+
+| judul               |
++---------------------+
+| Kunjungan per tahun |
++---------------------+
++-------+------------------+
+| tahun | jumlah_kunjungan |
++-------+------------------+
+|  2021 |           438705 |
+|  2022 |           603591 |
+|  2023 |           760923 |
+|  2024 |           926500 |
+|  2025 |          1088731 |
+|  2026 |          1181550 |
++-------+------------------+
++--------------------+
+| judul              |
++--------------------+
+| Status rekam medis |
++--------------------+
++--------------------+---------+--------+
+| status_rekam_medis | jumlah  | persen |
++--------------------+---------+--------+
+| selesai            | 4746609 |  94.93 |
+| dibatalkan         |  251289 |   5.03 |
+| menunggu           |    2102 |   0.04 |
++--------------------+---------+--------+
++-----------------------+
+| judul                 |
++-----------------------+
+| 10 diagnosa terbanyak |
++-----------------------+
++---------------+------------------------------------------+--------+
+| kode_diagnosa | nama_diagnosa                            | jumlah |
++---------------+------------------------------------------+--------+
+| I10           | Hipertensi esensial                      | 790063 |
+| E11.9         | Diabetes melitus tipe 2 tanpa komplikasi | 437913 |
+| J06.9         | Infeksi saluran pernapasan atas akut     | 310579 |
+| K29.7         | Gastritis                                | 243598 |
+| A09           | Diare dan gastroenteritis                | 201383 |
+| R51           | Sakit kepala                             | 172213 |
+| M54.5         | Nyeri punggung bawah                     | 151037 |
+| J20.9         | Bronkitis akut                           | 135188 |
+| L30.9         | Dermatitis                               | 122683 |
+| B34.9         | Infeksi virus                            | 112178 |
++---------------+------------------------------------------+--------+
++----------------------------------------------------------------------------+
+| judul                                                                      |
++----------------------------------------------------------------------------+
+| 5 dokter paling ramai dan 5 dokter paling sepi (dari yang punya kunjungan) |
++----------------------------------------------------------------------------+
++-----------+--------+
+| id_dokter | jumlah |
++-----------+--------+
+|      2047 |  34044 |
+|       855 |  25037 |
+|      1795 |  20894 |
+|       117 |  18197 |
+|       743 |  16576 |
+|       553 |    788 |
+|      1855 |    790 |
+|       977 |    805 |
+|      1838 |    815 |
+|      2449 |    815 |
++-----------+--------+
++----------------------------------------+
+| judul                                  |
++----------------------------------------+
+| Jumlah kunjungan per pasien (kelompok) |
++----------------------------------------+
++---------------+---------------+
+| kelompok      | jumlah_pasien |
++---------------+---------------+
+| 0 kunjungan   |          5170 |
+| 1-5           |         37248 |
+| 6-20          |         78597 |
+| 21-50         |         60712 |
+| lebih dari 50 |         18273 |
++---------------+---------------+
++------------------------------+
+| judul                        |
++------------------------------+
+| Metode dan status pembayaran |
++------------------------------+
++-------------------+-------------------+---------+
+| metode_pembayaran | status_pembayaran | jumlah  |
++-------------------+-------------------+---------+
+| tunai             | belum_lunas       |   27013 |
+| tunai             | lunas             | 1633809 |
+| tunai             | dibatalkan        |   87510 |
+| transfer          | belum_lunas       |   23477 |
+| transfer          | lunas             | 1402202 |
+| transfer          | dibatalkan        |   75119 |
+| kartu             | belum_lunas       |   11657 |
+| kartu             | lunas             |  700976 |
+| kartu             | dibatalkan        |   37964 |
+| asuransi          | belum_lunas       |   15529 |
+| asuransi          | lunas             |  934048 |
+| asuransi          | dibatalkan        |   50696 |
++-------------------+-------------------+---------+
++--------------------------------------------------------------+
+| judul                                                        |
++--------------------------------------------------------------+
+| Tekanan darah dan gula darah rata-rata per kelompok diagnosa |
++--------------------------------------------------------------+
++------------+---------------+-----------+
+| kelompok   | rata_sistolik | rata_gula |
++------------+---------------+-----------+
+| lainnya    |         122.1 |      99.3 |
+| hipertensi |         157.8 |     109.5 |
+| diabetes   |         130.0 |     224.5 |
++------------+---------------+-----------+
++---------------------------------------------------------------------------+
+| bagian                                                                    |
++---------------------------------------------------------------------------+
+| 6. BUKTI ENKRIPSI DAN HASH (3 baris pasien, tanpa menampilkan nilai asli) |
++---------------------------------------------------------------------------+
++-----------+------------------------------------------------------------------+------------------------------------------------------------------+
+| id_pasien | ktp_terenkripsi_hex                                              | nomor_ktp_hash                                                   |
++-----------+------------------------------------------------------------------+------------------------------------------------------------------+
+|         1 | B0C2B2FF8E41D0F06029E1832DD4DF60F15884B6D0F596B0241DC8F966C4A93F | 9383f7f430f9633b21e95c1c32ccdd4b7ad89a67c5ad6234221d82cb2f5401d3 |
+|         2 | 3E0F403279F19776949A852C6F8E7C9BF15884B6D0F596B0241DC8F966C4A93F | a6ed6c6111c22870e1cabb98fc98c2d5e4217dcf07a7dc9833a76d186982ae34 |
+|         3 | 871BFB1687E21504775C4A526ACD4B43F15884B6D0F596B0241DC8F966C4A93F | 1a8f1a3af0ef960deb8159b3ffa5e1b454b332bc0e711e7c2b960267afad88f9 |
++-----------+------------------------------------------------------------------+------------------------------------------------------------------+
+
+Durasi langkah ini: 249.2 detik (4.2 menit)
