@@ -1,0 +1,14 @@
+﻿FULL BACKUP | file: BACKUP\salinan1_utama\full_2026-12-18_2248.sql | mulai: 12/18/2026 22:48:20 | selesai: 12/18/2026 22:48:49 | lama: 00:00:28.4781271 | ukuran: 1559.2 MB
+SALIN 3-2-1 | BACKUP\salinan1_utama\full_2026-12-18_2248.sql -> salinan2_media_lain, salinan3_offsite | 12/18/2026 22:50:24
+SALIN 3-2-1 | BACKUP\salinan1_utama\full_2026-12-18_2248.sql -> salinan2_media_lain, salinan3_offsite | 12/18/2026 22:50:58
+SALIN BINLOG | binlog.000067 -> BACKUP\binlog | start 755891 stop 829394 (DROP di 829471) | 12/18/2026 23:04:21
+RESTORE FULL | mulai: 12/18/2026 23:05:27 | selesai: 12/18/2026 23:15:15 | lama: 00:09:48.6570526
+PITR BINLOG | binlog.000067 pos 755891 s/d 829394 | selesai: 12/18/2026 23:18:07 | TOTAL RTO (restore + binlog): 00:12:39.8000980
+[26/12/18 23:22:27.04] SKRIP BACKUP mulai: full_2026-12-18_2322.sql 
+[26/12/18 23:24:07.08] SKRIP BACKUP mulai: full_2026-12-18_2324.sql 
+[26/12/18 23:24:32.04] SKRIP BACKUP selesai: full_2026-12-18_2324.sql (1179170662 byte) disalin ke 3 folder, binlog disalin, rotasi 14 hari 
+[18/12/26 23:25:26] CATATAN: full_2026-12-18_2322.sql dan _2324.sql terpotong (Ctrl+C saat uji skrip), dihapus; skrip ditambah pemeriksaan "Dump completed".
+[26/12/18 23:26:06.00] SKRIP BACKUP mulai: full_2026-12-18_2326.sql 
+[26/12/18 23:26:35.07] SKRIP BACKUP selesai: full_2026-12-18_2326.sql (1634948758 byte) disalin ke 3 folder, binlog disalin, rotasi 14 hari 
+[26/12/20  1:00:01.37] SKRIP BACKUP mulai: full_2026-12-20_0100.sql 
+[26/12/20  1:00:31.70] SKRIP BACKUP selesai: full_2026-12-20_0100.sql (1634954761 byte) disalin ke 3 folder, binlog disalin, rotasi 14 hari 
