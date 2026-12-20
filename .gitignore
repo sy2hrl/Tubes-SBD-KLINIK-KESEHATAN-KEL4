@@ -40,3 +40,7 @@ BACKUP/salinan2_media_lain/
 BACKUP/salinan3_offsite/
 BACKUP/binlog/
 BACKUP/simulasi/*.sql
+
+# Laporan belum final - jangan di-commit dulu (hapus 2 baris ini saat laporan final)
+Laporan_Tugas_Besar_SBD_Kelompok4.docx
+Laporan_Tugas_Besar_SBD_Kelompok4.pdf
