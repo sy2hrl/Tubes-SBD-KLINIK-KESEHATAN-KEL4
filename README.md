@@ -18,9 +18,9 @@ Kelas IF-05-03 · Dosen pengampu: Dr. Tanzilal Mustaqim, S.Kom., M.Kom.
 
 Demo menampilkan: aplikasi berjalan, stress test JMeter (mode non-GUI), simulasi bencana dan recovery, serta uji keamanan. Durasi maksimal 10 menit.
 
-[![Tonton video demo](gambar/02_dasbor.png)](https://github.com/sy2hrl/Tubes-SBD-KLINIK-KESEHATAN-KEL4/blob/main/demo_video.mp4)
+[![Unduh video demo](gambar/02_dasbor.png)](https://github.com/sy2hrl/Tubes-SBD-KLINIK-KESEHATAN-KEL4/raw/main/demo_video.mp4)
 
-Klik gambar di atas untuk memutar video (terbuka di pemutar GitHub, bukan terunduh).
+⬇️ **Klik gambar di atas untuk mengunduh video demo** (MP4, ~44 MB), lalu putar di komputer.
 
 ## Entity Relationship Diagram (ERD)
 
