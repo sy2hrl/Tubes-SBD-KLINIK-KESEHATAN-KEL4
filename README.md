@@ -14,21 +14,43 @@ Kelas IF-05-03 · Dosen pengampu: Dr. Tanzilal Mustaqim, S.Kom., M.Kom.
 | Muhammad Farel Fairisha Fuad | 108072500086 | Frontend dan backend aplikasi (Bab IV) |
 | Sattvika Sanika Vyshalani | 108072500063 | Basis data, generator data, dan backup-recovery (Bab II, III, VI) |
 
-## Video Demo
+## Video demo
 
-Demo menjalankan sistem (aplikasi, JMeter non-GUI, recovery, dan keamanan), durasi maksimal 10 menit:
+Demo menampilkan: aplikasi berjalan, stress test JMeter (mode non-GUI), simulasi bencana dan recovery, serta uji keamanan. Durasi maksimal 10 menit.
 
-[Tautan video demo] — (diisi setelah video diunggah)
+[![Tonton video demo](gambar/02_dasbor.png)](TAUTAN_VIDEO)
+
+Klik gambar di atas untuk memutar video (ganti `TAUTAN_VIDEO` dengan tautan video setelah diunggah).
+
+<!-- Agar video diputar LANGSUNG di halaman README (tanpa pindah tab):
+     buka README ini di GitHub, klik ikon pensil (Edit), lalu seret-jatuhkan berkas
+     video (.mp4/.mov, maks ~100 MB) ke baris ini. GitHub otomatis mengubahnya jadi pemutar. -->
 
 ## Tampilan aplikasi
 
-| Halaman login | Dasbor (per peran) |
-|---|---|
-| ![Login](gambar/01_login.png) | ![Dasbor](gambar/02_dasbor.png) |
-| **Rekam medis: pencarian + paginasi** | **Form pemeriksaan** |
-| ![Rekam medis](gambar/03_rekam_medis.png) | ![Pemeriksaan](gambar/04_pemeriksaan.png) |
-| **Pembayaran** | **Laporan pendapatan** |
-| ![Pembayaran](gambar/05_pembayaran.png) | ![Laporan](gambar/06_laporan.png) |
+**Halaman login**
+
+![Login](gambar/01_login.png)
+
+**Dasbor (menu menyesuaikan peran)**
+
+![Dasbor](gambar/02_dasbor.png)
+
+**Rekam medis — pencarian dan paginasi**
+
+![Rekam medis](gambar/03_rekam_medis.png)
+
+**Form pemeriksaan — satu transaksi (rekam medis, resep, stok obat, tagihan)**
+
+![Pemeriksaan](gambar/04_pemeriksaan.png)
+
+**Pembayaran — kasir melunasi tagihan**
+
+![Pembayaran](gambar/05_pembayaran.png)
+
+**Laporan — pendapatan per bulan dan diagnosa terbanyak**
+
+![Laporan](gambar/06_laporan.png)
 
 ## Struktur folder
 
