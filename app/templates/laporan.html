@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block judul %}Laporan{% endblock %}
+{% block isi %}
+<h1>Laporan</h1>
+<p class="redup">Setiap laporan menjumlahkan jutaan baris langsung dari database, jadi dimuat saat tombol ditekan dan waktu query ditampilkan.</p>
+<div class="filter">
+  <label>Tahun <input type="number" id="tahun" value="{{ tahun }}" min="2021" max="2100"></label>
+</div>
+<div class="laporan-daftar">
+{% for kunci, judul in daftar.items() %}
+  <section class="kartu laporan" data-laporan="{{ kunci }}" data-url="{{ url_for('laporan.data', nama=kunci) }}">
+    <div class="judul-baris">
+      <h2>{{ judul }}</h2>
+      <button class="tombol kecil muat-laporan">Tampilkan</button>
+    </div>
+    <div class="hasil"></div>
+  </section>
+{% endfor %}
+</div>
+{% endblock %}

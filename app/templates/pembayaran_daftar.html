@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "_halaman.html" import paging with context %}
+{% block judul %}Pembayaran{% endblock %}
+{% block isi %}
+<h1>Pembayaran</h1>
+<form method="get" class="filter">
+  <label>Status
+    <select name="status">
+      {% for s in semua_status %}<option value="{{ s }}" {{ 'selected' if status == s }}>{{ s | replace('_', ' ') }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Nomor kartu pasien <input name="kartu" value="{{ kartu }}" placeholder="KP-2021-000001"></label>
+  <button class="tombol">Cari</button>
+</form>
+<table>
+  <thead><tr><th>ID</th><th>Kunjungan</th><th>Pasien</th><th class="angka">Total</th><th>Metode</th><th>Status</th><th>Kasir</th>{% if session.peran == 'kasir' %}<th></th>{% endif %}</tr></thead>
+  <tbody>
+  {% for b in baris %}
+    <tr>
+      <td>{{ b.id_pembayaran }}</td><td>{{ b.tanggal_kunjungan | tanggal }}</td>
+      <td>{{ b.nama_pasien }}<br><span class="redup">{{ b.nomor_kartu_pasien }}</span></td>
+      <td class="angka">{{ b.total_tagihan | rupiah }}</td><td>{{ b.metode_pembayaran }}</td>
+      <td><span class="lencana {{ b.status_pembayaran }}">{{ b.status_pembayaran | replace('_', ' ') }}</span></td>
+      <td>{{ b.kasir }}</td>
+      {% if session.peran == 'kasir' %}
+      <td>
+        {% if b.status_pembayaran == 'belum_lunas' and b.status_rekam_medis == 'selesai' %}
+        <form method="post" action="{{ url_for('pembayaran.lunas', id_pembayaran=b.id_pembayaran) }}" class="sebaris" data-konfirmasi="Tandai tagihan #{{ b.id_pembayaran }} sebagai lunas?">
+          <input type="hidden" name="_csrf" value="{{ token_csrf() }}">
+          <button class="tombol kecil">Lunasi</button>
+        </form>
+        {% endif %}
+      </td>
+      {% endif %}
+    </tr>
+  {% else %}
+    <tr><td colspan="8" class="kosong">Tidak ada tagihan yang cocok.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{{ paging(hal, ada_berikut, ms) }}
+{% endblock %}

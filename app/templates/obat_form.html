@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block judul %}{{ judul }}{% endblock %}
+{% block isi %}
+<h1>{{ judul }}</h1>
+<form method="post" class="kartu formulir">
+  <input type="hidden" name="_csrf" value="{{ token_csrf() }}">
+  {% if baru %}
+  <label>Kode obat <input name="kode_obat" value="{{ o.get('kode_obat', '') }}" maxlength="15" placeholder="OB-03001" required></label>
+  {% else %}
+  <p>Kode obat: <strong>{{ kode }}</strong> <span class="redup">(tidak dapat diubah)</span></p>
+  {% endif %}
+  <label>Nama obat <input name="nama_obat" value="{{ o.get('nama_obat', '') }}" maxlength="120" required></label>
+  <label>Kategori <input name="kategori_obat" value="{{ o.get('kategori_obat', '') }}" maxlength="60" required></label>
+  <label>Satuan <input name="satuan_obat" value="{{ o.get('satuan_obat', '') }}" maxlength="20" placeholder="tablet, botol, tube" required></label>
+  <label>Harga satuan (Rp) <input name="harga_obat" value="{{ o.get('harga_obat', '') }}" inputmode="decimal" required></label>
+  <label>Stok <input name="stok_obat" value="{{ o.get('stok_obat', '') }}" inputmode="numeric" required></label>
+  {% if not baru %}<p class="redup">Perubahan harga atau stok dicatat otomatis ke jejak audit oleh trigger database.</p>{% endif %}
+  <div class="aksi">
+    <button class="tombol">Simpan</button>
+    <a class="tombol sekunder" href="{{ url_for('obat.daftar') }}">Batal</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block judul %}Rekam Medis #{{ r.id_rekam_medis }}{% endblock %}
+{% block isi %}
+<h1>Rekam Medis #{{ r.id_rekam_medis }} <span class="lencana {{ r.status_rekam_medis }}">{{ r.status_rekam_medis }}</span></h1>
+<section class="kartu">
+  <dl class="rincian">
+    <dt>Tanggal kunjungan</dt><dd>{{ r.tanggal_kunjungan | tanggal('%d-%m-%Y %H:%M') }}</dd>
+    <dt>Pasien</dt><dd>{{ r.nama_pasien }} ({{ r.nomor_kartu_pasien }})</dd>
+    <dt>Dokter</dt><dd>{{ r.nama_dokter }} &middot; {{ r.nama_spesialisasi }}</dd>
+    <dt>Diagnosa</dt><dd>{{ r.kode_diagnosa }} &middot; {{ r.nama_diagnosa }}</dd>
+    <dt>Tekanan darah</dt><dd>{{ r.tekanan_sistolik }}/{{ r.tekanan_diastolik }} mmHg</dd>
+    <dt>Gula darah</dt><dd>{{ r.kadar_gula_darah }} mg/dL</dd>
+    <dt>Keluhan</dt><dd>{{ r.keluhan_pasien }}</dd>
+    <dt>Catatan dokter</dt><dd>{{ r.catatan_dokter or '-' }}</dd>
+  </dl>
+</section>
+
+<h2>Resep</h2>
+{% if resep %}
+<p class="redup">Resep #{{ resep.id_resep }} &middot; {{ resep.tanggal_resep | tanggal }} &middot; status {{ resep.status_resep }}</p>
+<table>
+  <thead><tr><th>Kode</th><th>Obat</th><th class="angka">Jumlah</th><th class="angka">Harga satuan</th><th class="angka">Subtotal</th><th>Aturan pakai</th></tr></thead>
+  <tbody>
+  {% for i in item %}
+    <tr><td>{{ i.kode_obat }}</td><td>{{ i.nama_obat }}</td><td class="angka">{{ i.jumlah_obat }} {{ i.satuan_obat }}</td>
+        <td class="angka">{{ i.harga_satuan | rupiah }}</td><td class="angka">{{ (i.harga_satuan * i.jumlah_obat) | rupiah }}</td><td>{{ i.aturan_pakai }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<p class="redup">Tidak ada resep pada kunjungan ini.</p>{% endif %}
+
+<h2>Pembayaran</h2>
+{% if bayar %}
+<section class="kartu">
+  <dl class="rincian">
+    <dt>Biaya konsultasi</dt><dd>{{ bayar.biaya_konsultasi | rupiah }}</dd>
+    <dt>Biaya obat</dt><dd>{{ bayar.biaya_obat | rupiah }}</dd>
+    <dt>Total tagihan</dt><dd><strong>{{ bayar.total_tagihan | rupiah }}</strong></dd>
+    <dt>Metode</dt><dd>{{ bayar.metode_pembayaran }}</dd>
+    <dt>Status</dt><dd><span class="lencana {{ bayar.status_pembayaran }}">{{ bayar.status_pembayaran | replace('_', ' ') }}</span>
+      {% if bayar.tanggal_pembayaran %} pada {{ bayar.tanggal_pembayaran | tanggal('%d-%m-%Y %H:%M') }}{% endif %}</dd>
+    <dt>Diproses kasir</dt><dd>{{ bayar.kasir }}</dd>
+  </dl>
+</section>
+{% endif %}
+<p><a href="{{ url_for('rekam.daftar') }}">&laquo; Kembali ke daftar rekam medis</a></p>
+{% endblock %}

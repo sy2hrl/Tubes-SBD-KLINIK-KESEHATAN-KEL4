@@ -1,0 +1,9 @@
+{% macro paging(hal, ada_berikut, ms) %}
+<div class="paging">
+  <span class="redup">Halaman {{ hal }} &middot; waktu query {{ ms }} ms</span>
+  <span>
+    {% if hal > 1 %}<a class="tombol kecil sekunder" href="{{ url_hal(hal - 1) }}">&laquo; Sebelumnya</a>{% endif %}
+    {% if ada_berikut %}<a class="tombol kecil sekunder" href="{{ url_hal(hal + 1) }}">Berikutnya &raquo;</a>{% endif %}
+  </span>
+</div>
+{% endmacro %}

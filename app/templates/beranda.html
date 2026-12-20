@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block judul %}Beranda{% endblock %}
+{% block halaman %}
+
+<section class="hero" aria-label="Sambutan">
+  <div class="hero-isi">
+    <p class="hero-kecil">Klinik Kesehatan &middot; Surabaya</p>
+    <h1>Pelayanan kesehatan keluarga yang dekat dan terpercaya</h1>
+  </div>
+</section>
+
+<section class="bagian" id="fasilitas">
+  <div class="wadah">
+    <div class="judul-bagian">
+      <h2>Klinik Kesehatan Keluarga di Surabaya</h2>
+    </div>
+    <div class="kartu-tiga">
+      <article class="kartu-gambar">
+        <img src="{{ url_for('static', filename='img/pemeriksaan.jpg') }}" alt="Dokter memeriksa pasien di ruang praktik" width="900" height="506" loading="lazy">
+        <div class="kartu-isi">
+          <h3>Pemeriksaan Dokter</h3>
+          <p>Dokter umum dan spesialis memeriksa keluhan, tekanan darah, dan kadar gula darah, lalu mencatat diagnosa di rekam medis Anda.</p>
+        </div>
+      </article>
+      <article class="kartu-gambar">
+        <img src="{{ url_for('static', filename='img/apotek.jpg') }}" alt="Apoteker mengambil obat dari rak" width="900" height="600" loading="lazy">
+        <div class="kartu-isi">
+          <h3>Apotek Klinik</h3>
+          <p>Resep dari dokter langsung disiapkan apotek klinik lengkap dengan aturan pakai, sehingga Anda pulang membawa obat yang tepat.</p>
+        </div>
+      </article>
+      <article class="kartu-gambar">
+        <img src="{{ url_for('static', filename='img/pendaftaran.jpg') }}" alt="Ruang tunggu klinik yang terang" width="900" height="1053" loading="lazy">
+        <div class="kartu-isi">
+          <h3>Pendaftaran &amp; Ruang Tunggu</h3>
+          <p>Daftar sekali di loket, dapatkan kartu pasien, lalu tunggu panggilan dokter di ruang tunggu yang nyaman.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band band-gambar" id="alur">
+  <div class="wadah">
+    <h2>Alur Berobat<br>di Klinik Kami</h2>
+    <p class="band-teks">Dari pendaftaran sampai pembayaran, semua ditangani dalam satu kunjungan di satu tempat.</p>
+  </div>
+</section>
+
+<section class="bagian" id="layanan">
+  <div class="wadah">
+    <h2 class="judul-tengah besar">Layanan Spesialis</h2>
+    {% if layanan %}
+    <div class="kartu-layanan">
+      {% for s in layanan %}
+      <article>
+        <span class="lingkar"><b>{{ s.jumlah_dokter }}</b>dokter</span>
+        <div><h3>{{ s.nama_spesialisasi }}</h3><p>{{ s.jumlah_dokter }} dokter aktif melayani</p></div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="tengah redup">Daftar layanan belum dapat dimuat. Silakan coba beberapa saat lagi.</p>
+    {% endif %}
+  </div>
+</section>
+
+<footer class="kaki-publik" id="kontak">
+  <div class="wadah kaki-kolom">
+    <div>
+      <p class="merek-kaki"><img src="{{ url_for('static', filename='logo.png') }}" alt="" width="34" height="34">Klinik Kesehatan</p>
+      <p>Surabaya, Jawa Timur</p>
+      <p>Klinik layanan kesehatan keluarga: pemeriksaan dokter umum dan spesialis, apotek, serta pembayaran tunai, transfer, kartu, dan asuransi dalam satu tempat.</p>
+    </div>
+    <div>
+      <h4>Klinik</h4>
+      <ul>
+        <li><a href="#layanan">Layanan Spesialis</a></li>
+        <li><a href="#alur">Alur Berobat</a></li>
+        <li><a href="#fasilitas">Fasilitas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Kontak</h4>
+      <ul>
+        <li>Senin&ndash;Sabtu, 07.00&ndash;21.00</li>
+        <li>(031) 555-0100</li>
+      </ul>
+    </div>
+  </div>
+  <p class="hak">&copy; 2026 Klinik Kesehatan. Nama, alamat, dan data dalam sistem ini fiktif.</p>
+</footer>
+{% endblock %}

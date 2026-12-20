@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block judul %}{{ judul }}{% endblock %}
+{% block isi %}
+<h1>{{ judul }}</h1>
+<form method="post" class="kartu formulir">
+  <input type="hidden" name="_csrf" value="{{ token_csrf() }}">
+  <label>Nama lengkap <input name="nama_pasien" value="{{ p.get('nama_pasien', '') }}" maxlength="100" required></label>
+  {% if baru %}
+  <label>Nomor KTP (16 digit) <input name="nomor_ktp" value="{{ p.get('nomor_ktp', '') }}" inputmode="numeric" pattern="\d{16}" maxlength="16" required></label>
+  {% else %}
+  <p class="redup">Nomor KTP tidak dapat diubah karena menjadi identitas unik pasien.</p>
+  {% endif %}
+  <label>Tanggal lahir <input type="date" name="tanggal_lahir" value="{{ p.get('tanggal_lahir', '') }}" required></label>
+  <label>Jenis kelamin
+    <select name="jenis_kelamin" required>
+      {% for v in ('Laki-laki', 'Perempuan') %}<option value="{{ v }}" {{ 'selected' if p.get('jenis_kelamin') == v }}>{{ v }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Golongan darah
+    <select name="golongan_darah" required>
+      {% for v in ('A', 'B', 'AB', 'O') %}<option value="{{ v }}" {{ 'selected' if p.get('golongan_darah') == v }}>{{ v }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Alamat lengkap <input name="alamat_lengkap" value="{{ p.get('alamat_lengkap', '') }}" maxlength="255" required></label>
+  <label>Kota domisili <input name="kota_domisili" value="{{ p.get('kota_domisili', '') }}" maxlength="60" required></label>
+  <label>Nomor telepon <input name="nomor_telepon" value="{{ p.get('nomor_telepon', '') }}" inputmode="numeric" pattern="08\d{8,12}" maxlength="14" required></label>
+  <div class="aksi">
+    <button class="tombol">Simpan</button>
+    <a class="tombol sekunder" href="{{ url_for('pasien.daftar') }}">Batal</a>
+  </div>
+</form>
+{% endblock %}

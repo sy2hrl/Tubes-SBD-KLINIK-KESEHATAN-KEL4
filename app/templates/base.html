@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block judul %}Klinik Kesehatan{% endblock %} | Klinik Kesehatan</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<a class="lompat" href="#isi-utama">Lewati ke isi</a>
+{% if session.id_pengguna %}
+<header class="atas">
+  <div class="atas-isi">
+    <a class="merek" href="{{ url_for('dasbor') }}"><img class="logo" src="{{ url_for('static', filename='logo.png') }}" alt="" width="34" height="34">Klinik Kesehatan</a>
+    <nav aria-label="Menu utama">
+      {% for endpoint, nama in menu %}
+      <a href="{{ url_for(endpoint) }}" class="{{ 'aktif' if request.endpoint == endpoint else '' }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>{{ nama }}</a>
+      {% endfor %}
+    </nav>
+    <form method="post" action="{{ url_for('auth.keluar') }}" class="pengguna">
+      <input type="hidden" name="_csrf" value="{{ token_csrf() }}">
+      <span>{{ session.nama_pengguna }} <em class="lencana">{{ session.peran }}</em></span>
+      <button class="tombol kecil sekunder">Keluar</button>
+    </form>
+  </div>
+</header>
+{% else %}
+<header class="atas-publik">
+  <div class="baris-info">
+    <div class="wadah">
+      <a class="merek" href="{{ url_for('auth.beranda') }}"><img class="logo" src="{{ url_for('static', filename='logo.png') }}" alt="" width="40" height="40">Klinik Kesehatan</a>
+      <ul class="kontak">
+        <li>Senin&ndash;Sabtu, 07.00&ndash;21.00</li>
+        <li>(031) 555-0100</li>
+      </ul>
+    </div>
+  </div>
+  <div class="baris-menu">
+    <div class="wadah">
+      <nav aria-label="Menu halaman">
+        <a href="{{ url_for('auth.beranda') }}#fasilitas">Fasilitas</a>
+        <a href="{{ url_for('auth.beranda') }}#alur">Alur Berobat</a>
+        <a href="{{ url_for('auth.beranda') }}#layanan">Layanan</a>
+        <a href="{{ url_for('auth.beranda') }}#kontak">Kontak</a>
+      </nav>
+      {% if request.endpoint != 'auth.login' %}<a class="tombol-pil" href="{{ url_for('auth.login') }}">Login</a>{% endif %}
+    </div>
+  </div>
+</header>
+{% endif %}
+<main id="isi-utama">
+  {% block halaman %}
+  <div class="isi">
+    {% with pesan = get_flashed_messages(with_categories=true) %}
+      {% for kategori, isi in pesan %}<div class="notif {{ kategori }}">{{ isi }}</div>{% endfor %}
+    {% endwith %}
+    {% block isi %}{% endblock %}
+  </div>
+  {% endblock %}
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

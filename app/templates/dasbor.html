@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block judul %}Dasbor{% endblock %}
+{% block isi %}
+<h1>Selamat datang, {{ session.nama_pengguna }}</h1>
+<p class="redup">Peran: <strong>{{ session.peran }}</strong>. Menu di atas menyesuaikan hak akses peran Anda.</p>
+
+<div class="statistik">
+{% for t in perkiraan[:4] %}
+  <div class="kartu"><strong>{{ "{:,}".format(t.baris or 0).replace(",", ".") }}</strong><span class="redup">baris di {{ t.tabel }}</span></div>
+{% endfor %}
+</div>
+
+<section class="kartu">
+  <h2>Jumlah data per tabel</h2>
+  <table>
+    <thead><tr><th>Tabel</th><th class="angka">Jumlah baris</th></tr></thead>
+    <tbody>
+    {% for t in perkiraan %}
+      <tr><td>{{ t.tabel }}</td><td class="angka">{{ "{:,}".format(t.baris or 0).replace(",", ".") }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="redup">Perkiraan jumlah baris dari MySQL, diperbarui paling lama tiap {{ menit }} menit.</p>
+</section>
+{% endblock %}

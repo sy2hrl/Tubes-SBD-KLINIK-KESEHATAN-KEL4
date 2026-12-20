@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block judul %}Pemeriksaan Baru{% endblock %}
+{% block isi %}
+<h1>Pemeriksaan Baru</h1>
+<p class="redup">Satu kali simpan menjalankan satu transaksi: rekam medis, resep, detail resep, pengurangan stok obat, dan tagihan.
+Bila satu langkah gagal (misalnya stok kurang), semuanya dibatalkan.</p>
+<form method="post" class="kartu formulir" id="form-pemeriksaan">
+  <input type="hidden" name="_csrf" value="{{ token_csrf() }}">
+  <fieldset>
+    <legend>Pasien dan diagnosa</legend>
+    <label>Nomor kartu pasien
+      <input name="nomor_kartu" id="nomor-kartu" value="{{ f.get('nomor_kartu', '') }}" placeholder="KP-2021-000001" required>
+    </label>
+    <p class="redup" id="info-pasien"></p>
+    <label>Kode diagnosa (ketik kode atau nama)
+      <input name="kode_diagnosa" id="kode-diagnosa" value="{{ f.get('kode_diagnosa', '') }}" list="daftar-diagnosa" autocomplete="off" required>
+      <datalist id="daftar-diagnosa"></datalist>
+    </label>
+  </fieldset>
+  <fieldset>
+    <legend>Pemeriksaan</legend>
+    <div class="grid3">
+      <label>Sistolik <input name="tekanan_sistolik" value="{{ f.get('tekanan_sistolik', '') }}" inputmode="numeric" required></label>
+      <label>Diastolik <input name="tekanan_diastolik" value="{{ f.get('tekanan_diastolik', '') }}" inputmode="numeric" required></label>
+      <label>Gula darah <input name="kadar_gula_darah" value="{{ f.get('kadar_gula_darah', '') }}" inputmode="numeric" required></label>
+    </div>
+    <label>Keluhan pasien <input name="keluhan_pasien" value="{{ f.get('keluhan_pasien', '') }}" maxlength="255" required></label>
+    <label>Catatan dokter <input name="catatan_dokter" value="{{ f.get('catatan_dokter', '') }}" maxlength="500"></label>
+  </fieldset>
+  <fieldset>
+    <legend>Resep (kosongkan bila tidak ada obat)</legend>
+    <div id="baris-obat" data-maks="{{ maks_obat }}"></div>
+    <datalist id="daftar-obat"></datalist>
+    <button type="button" class="tombol sekunder kecil" id="tambah-obat">+ Tambah obat</button>
+  </fieldset>
+  <fieldset>
+    <legend>Tagihan</legend>
+    <div class="grid3">
+      <label>Kasir bertugas
+        <select name="id_kasir" required>
+          <option value="">Pilih...</option>
+          {% for k in kasir %}<option value="{{ k.id_pengguna }}" {{ 'selected' if f.get('id_kasir') == k.id_pengguna|string }}>{{ k.nama_pengguna }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Metode pembayaran
+        <select name="metode_pembayaran" required>
+          {% for m in metode %}<option value="{{ m }}" {{ 'selected' if f.get('metode_pembayaran') == m }}>{{ m }}</option>{% endfor %}
+        </select>
+      </label>
+    </div>
+  </fieldset>
+  <div class="aksi">
+    <button class="tombol">Simpan pemeriksaan</button>
+    <a class="tombol sekunder" href="{{ url_for('rekam.daftar') }}">Batal</a>
+  </div>
+</form>
+{% endblock %}

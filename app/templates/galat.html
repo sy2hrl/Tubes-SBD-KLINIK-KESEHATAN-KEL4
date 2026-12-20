@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block judul %}{{ judul }}{% endblock %}
+{% block isi %}
+<section class="kartu masuk">
+  <h1>{{ kode }}: {{ judul }}</h1>
+  {% if pesan %}<p>{{ pesan }}</p>{% endif %}
+  <p><a class="tombol sekunder" href="{{ url_for('dasbor') }}">Kembali ke dasbor</a></p>
+</section>
+{% endblock %}

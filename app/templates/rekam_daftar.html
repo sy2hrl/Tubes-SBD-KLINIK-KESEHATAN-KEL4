@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "_halaman.html" import paging with context %}
+{% block judul %}Rekam Medis{% endblock %}
+{% block isi %}
+<div class="judul-baris">
+  <h1>Rekam Medis</h1>
+  {% if session.peran == 'dokter' %}<a class="tombol" href="{{ url_for('rekam.pemeriksaan_baru') }}">+ Pemeriksaan baru</a>{% endif %}
+</div>
+<form method="get" class="filter grid">
+  <label>Nomor kartu pasien <input name="kartu" value="{{ f.kartu }}" placeholder="KP-2021-000001"></label>
+  <label>Nama pasien (awalan) <input name="nama" value="{{ f.nama }}"></label>
+  {% if not dokter_terkunci %}<label>ID dokter <input name="id_dokter" value="{{ f.id_dokter }}" inputmode="numeric"></label>{% endif %}
+  <label>Kode diagnosa <input name="kode_diagnosa" value="{{ f.kode_diagnosa }}" placeholder="I10"></label>
+  <label>Status
+    <select name="status">
+      <option value="">Semua</option>
+      {% for s in status %}<option value="{{ s }}" {{ 'selected' if f.status == s }}>{{ s }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Dari tanggal <input type="date" name="dari" value="{{ f.dari }}"></label>
+  <label>Sampai tanggal <input type="date" name="sampai" value="{{ f.sampai }}"></label>
+  <div class="aksi">
+    <button class="tombol">Cari</button>
+    <a class="tombol sekunder" href="{{ url_for('rekam.daftar') }}">Reset</a>
+  </div>
+</form>
+<table>
+  <thead><tr><th>ID</th><th>Tanggal</th><th>Pasien</th><th>Dokter</th><th>Diagnosa</th><th>Status</th>{% if session.peran != 'manajer' %}<th></th>{% endif %}</tr></thead>
+  <tbody>
+  {% for r in baris %}
+    <tr>
+      <td>{{ r.id_rekam_medis }}</td><td>{{ r.tanggal_kunjungan | tanggal('%d-%m-%Y %H:%M') }}</td>
+      <td>{{ r.nama_pasien }}<br><span class="redup">{{ r.nomor_kartu_pasien }}</span></td>
+      <td>{{ r.nama_dokter }}</td><td>{{ r.kode_diagnosa }} &middot; {{ r.nama_diagnosa }}</td>
+      <td><span class="lencana {{ r.status_rekam_medis }}">{{ r.status_rekam_medis }}</span></td>
+      {% if session.peran != 'manajer' %}<td><a href="{{ url_for('rekam.detail', id_rekam=r.id_rekam_medis) }}">Detail</a></td>{% endif %}
+    </tr>
+  {% else %}
+    <tr><td colspan="7" class="kosong">Tidak ada rekam medis yang cocok.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{{ paging(hal, ada_berikut, ms) }}
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block judul %}Login{% endblock %}
+{% block halaman %}
+<section class="halaman-login">
+  <div class="kartu-masuk">
+    <h1>Login Petugas</h1>
+    <p class="redup">Masuk dengan akun yang diberikan admin klinik.</p>
+    {% with pesan = get_flashed_messages(with_categories=true) %}
+      {% for kategori, isi in pesan %}<div class="notif {{ kategori }}">{{ isi }}</div>{% endfor %}
+    {% endwith %}
+    <form method="post" action="{{ url_for('auth.login', next=request.args.get('next')) }}">
+      <input type="hidden" name="_csrf" value="{{ token_csrf() }}">
+      <label>Nama pengguna
+        <input name="nama_pengguna" maxlength="50" autocomplete="username" required autofocus>
+      </label>
+      <label>Kata sandi
+        <input type="password" name="kata_sandi" maxlength="128" autocomplete="current-password" required>
+      </label>
+      <button class="tombol">Login</button>
+    </form>
+    <p class="kembali"><a href="{{ url_for('auth.beranda') }}">&larr; Kembali ke beranda</a></p>
+  </div>
+</section>
+{% endblock %}

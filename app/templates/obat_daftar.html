@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_halaman.html" import paging with context %}
+{% block judul %}Obat{% endblock %}
+{% block isi %}
+<div class="judul-baris">
+  <h1>Obat</h1>
+  {% if session.peran == 'admin' %}<a class="tombol" href="{{ url_for('obat.baru') }}">+ Obat baru</a>{% endif %}
+</div>
+<form method="get" class="filter">
+  <label>Cari nama atau kode obat (awalan)
+    <input name="q" value="{{ q }}" maxlength="60" placeholder="mis. Parasetamol atau OB-00001">
+  </label>
+  <button class="tombol">Cari</button>
+  {% if q %}<a class="tombol sekunder" href="{{ url_for('obat.daftar') }}">Reset</a>{% endif %}
+</form>
+<table>
+  <thead><tr><th>Kode</th><th>Nama</th><th>Kategori</th><th>Satuan</th><th class="angka">Harga</th><th class="angka">Stok</th>{% if session.peran == 'admin' %}<th></th>{% endif %}</tr></thead>
+  <tbody>
+  {% for o in baris %}
+    <tr>
+      <td>{{ o.kode_obat }}</td><td>{{ o.nama_obat }}</td><td>{{ o.kategori_obat }}</td><td>{{ o.satuan_obat }}</td>
+      <td class="angka">{{ o.harga_obat | rupiah }}</td><td class="angka">{{ o.stok_obat }}</td>
+      {% if session.peran == 'admin' %}
+      <td class="aksi-baris">
+        <a href="{{ url_for('obat.ubah', id_obat=o.id_obat) }}">Ubah</a>
+        <form method="post" action="{{ url_for('obat.hapus', id_obat=o.id_obat) }}" class="sebaris" data-konfirmasi="Hapus obat {{ o.nama_obat }}?">
+          <input type="hidden" name="_csrf" value="{{ token_csrf() }}">
+          <button class="tautan bahaya">Hapus</button>
+        </form>
+      </td>
+      {% endif %}
+    </tr>
+  {% else %}
+    <tr><td colspan="7" class="kosong">Tidak ada obat yang cocok.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{{ paging(hal, ada_berikut, ms) }}
+{% endblock %}

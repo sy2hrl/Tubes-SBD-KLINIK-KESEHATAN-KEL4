@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_halaman.html" import paging with context %}
+{% block judul %}Pasien{% endblock %}
+{% block isi %}
+<div class="judul-baris">
+  <h1>Pasien</h1>
+  {% if session.peran in ('admin', 'kasir') %}<a class="tombol" href="{{ url_for('pasien.baru') }}">+ Pasien baru</a>{% endif %}
+</div>
+<form method="get" class="filter">
+  <label>Cari nama (awalan) atau nomor kartu (KP-...)
+    <input name="q" value="{{ q }}" maxlength="60" placeholder="mis. Budi atau KP-2021-000001">
+  </label>
+  <button class="tombol">Cari</button>
+  {% if q %}<a class="tombol sekunder" href="{{ url_for('pasien.daftar') }}">Reset</a>{% endif %}
+</form>
+<table>
+  <thead><tr><th>ID</th><th>Nomor kartu</th><th>Nama</th><th>JK</th><th>Tanggal lahir</th><th>Kota</th><th></th></tr></thead>
+  <tbody>
+  {% for p in baris %}
+    <tr>
+      <td>{{ p.id_pasien }}</td><td>{{ p.nomor_kartu_pasien }}</td><td>{{ p.nama_pasien }}</td>
+      <td>{{ p.jenis_kelamin }}</td><td>{{ p.tanggal_lahir | tanggal }}</td><td>{{ p.kota_domisili }}</td>
+      <td><a href="{{ url_for('pasien.detail', id_pasien=p.id_pasien) }}">Lihat</a></td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7" class="kosong">Tidak ada pasien yang cocok.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{{ paging(hal, ada_berikut, ms) }}
+{% endblock %}

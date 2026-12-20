@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block judul %}{{ p.nama_pasien }}{% endblock %}
+{% block isi %}
+<div class="judul-baris">
+  <h1>{{ p.nama_pasien }}</h1>
+  <span>
+    {% if session.peran in ('admin', 'kasir') %}<a class="tombol sekunder" href="{{ url_for('pasien.ubah', id_pasien=p.id_pasien) }}">Ubah</a>{% endif %}
+    {% if session.peran == 'admin' %}
+    <form method="post" action="{{ url_for('pasien.hapus', id_pasien=p.id_pasien) }}" class="sebaris" data-konfirmasi="Hapus pasien ini?">
+      <input type="hidden" name="_csrf" value="{{ token_csrf() }}">
+      <button class="tombol bahaya">Hapus</button>
+    </form>
+    {% endif %}
+  </span>
+</div>
+<section class="kartu">
+  <dl class="rincian">
+    <dt>Nomor kartu</dt><dd>{{ p.nomor_kartu_pasien }}</dd>
+    <dt>Nomor KTP</dt><dd>{{ ktp }} {% if not penuh %}<span class="redup">(disamarkan untuk peran Anda)</span>{% endif %}</dd>
+    <dt>Telepon</dt><dd>{{ telp }}</dd>
+    <dt>Tanggal lahir</dt><dd>{{ p.tanggal_lahir | tanggal }}</dd>
+    <dt>Jenis kelamin</dt><dd>{{ p.jenis_kelamin }}</dd>
+    <dt>Golongan darah</dt><dd>{{ p.golongan_darah }}</dd>
+    <dt>Alamat</dt><dd>{{ p.alamat_lengkap }}, {{ p.kota_domisili }}</dd>
+    <dt>Terdaftar</dt><dd>{{ p.tanggal_dibuat | tanggal('%d-%m-%Y %H:%M') }}</dd>
+  </dl>
+</section>
+<h2>Kunjungan terakhir <span class="redup">(total {{ total }})</span></h2>
+<table>
+  <thead><tr><th>Tanggal</th><th>Dokter</th><th>Diagnosa</th><th>Status</th>{% if session.peran != 'kasir' %}<th></th>{% endif %}</tr></thead>
+  <tbody>
+  {% for k in kunjungan %}
+    <tr>
+      <td>{{ k.tanggal_kunjungan | tanggal('%d-%m-%Y %H:%M') }}</td><td>{{ k.nama_dokter }}</td>
+      <td>{{ k.nama_diagnosa }}</td><td><span class="lencana {{ k.status_rekam_medis }}">{{ k.status_rekam_medis }}</span></td>
+      {% if session.peran in ('admin', 'dokter') %}<td><a href="{{ url_for('rekam.detail', id_rekam=k.id_rekam_medis) }}">Detail</a></td>{% endif %}
+    </tr>
+  {% else %}
+    <tr><td colspan="5" class="kosong">Belum ada kunjungan.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p><a href="{{ url_for('pasien.daftar') }}">&laquo; Kembali ke daftar</a></p>
+{% endblock %}
