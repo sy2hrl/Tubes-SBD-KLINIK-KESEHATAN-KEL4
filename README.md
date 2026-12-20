@@ -26,6 +26,12 @@ Klik gambar di atas untuk memutar video (ganti `TAUTAN_VIDEO` dengan tautan vide
      buka README ini di GitHub, klik ikon pensil (Edit), lalu seret-jatuhkan berkas
      video (.mp4/.mov, maks ~100 MB) ke baris ini. GitHub otomatis mengubahnya jadi pemutar. -->
 
+## Entity Relationship Diagram (ERD)
+
+ERD notasi Chen untuk basis data `klinik_kesehatan`: 11 tabel dengan kunci primer (digarisbawahi), kunci asing (oranye), serta atribut yang dienkripsi/di-hash (mis. `nomor_ktp_terenkripsi`, `kata_sandi_hash`). Berkas sumber draw.io tersedia di `ERD/ERD_Chen_klinik_kesehatan.drawio`.
+
+![ERD klinik_kesehatan](ERD/ERD_Chen_klinik_kesehatan.svg)
+
 ## Tampilan aplikasi
 
 **Halaman login**
