@@ -20,6 +20,16 @@ Demo menjalankan sistem (aplikasi, JMeter non-GUI, recovery, dan keamanan), dura
 
 [Tautan video demo] — (diisi setelah video diunggah)
 
+## Tampilan aplikasi
+
+| Halaman login | Dasbor (per peran) |
+|---|---|
+| ![Login](gambar/01_login.png) | ![Dasbor](gambar/02_dasbor.png) |
+| **Rekam medis: pencarian + paginasi** | **Form pemeriksaan** |
+| ![Rekam medis](gambar/03_rekam_medis.png) | ![Pemeriksaan](gambar/04_pemeriksaan.png) |
+| **Pembayaran** | **Laporan pendapatan** |
+| ![Pembayaran](gambar/05_pembayaran.png) | ![Laporan](gambar/06_laporan.png) |
+
 ## Struktur folder
 
 | Folder | Isi | Tahap |
