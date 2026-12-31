@@ -1,7 +1,7 @@
 # Menjalankan MySQL 8 + aplikasi dengan Docker. Jalur yang sudah diuji tetap Laragon (lihat README).
-# Isi nilai di file .env di folder ini: DB_ROOT_PASSWORD, DB_PASSWORD, KUNCI_ENKRIPSI, SECRET_KEY.
-# Setelah "docker compose up", muat data: python ../"GENERATOR DATA"/generator/muat.py --port 3307
-# lalu buat akun login aplikasi: python siapkan.py --host-akun % (terhadap port 3307).
+# Isi DB_ROOT_PASSWORD, DB_PASSWORD, dan SECRET_KEY di file .env di folder ini (contoh: .env.contoh).
+# KUNCI_ENKRIPSI diisi lewat variabel lingkungan terminal, tidak ditulis di file.
+# Langkah lengkap (menyalakan, memuat data, membuat akun login) ada di README bagian Docker.
 services:
   db:
     image: mysql:8.0
@@ -14,9 +14,18 @@ services:
       - dbdata:/var/lib/mysql
       - ../SCHEMA/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
       - ./docker/02-akun-app.sh:/docker-entrypoint-initdb.d/02-akun-app.sh:ro
+    healthcheck:            # lewat TCP: baru sehat setelah schema.sql dan akun selesai dibuat
+      test: ["CMD-SHELL", "MYSQL_PWD=$$APP_DB_PASSWORD mysql -h127.0.0.1 -uapp_klinik -e 'SELECT 1' klinik_kesehatan"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
   web:
     build: .
-    depends_on: [db]
+    depends_on:
+      db:
+        condition: service_healthy   # aplikasi menunggu MySQL siap
+    restart: on-failure
     environment:
       DB_HOST: db
       DB_PORT: "3306"

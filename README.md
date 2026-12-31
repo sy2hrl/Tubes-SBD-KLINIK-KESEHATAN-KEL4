@@ -60,18 +60,20 @@ ERD notasi Chen untuk basis data `klinik_kesehatan`: 11 tabel dengan kunci prime
 |---|---|---|
 | `ERD/`, `ERD KLINIK KESEHATAN TABEL MD/` | ERD notasi Chen (draw.io + SVG) dan daftar tabel/kolom | 1 |
 | `SCHEMA/schema.sql` | DDL: tabel, PK/FK, UNIQUE, CHECK, trigger | 1 |
+| `SCHEMA/indeks_tahap4.sql` | Indeks hasil optimasi (dijalankan setelah data dimuat) | 4 |
 | `GENERATOR DATA/generator/` | `generate.py` (buat CSV), `muat.py` + `load.sql` (muat ke MySQL), `verifikasi.sql`, bukti hasil `bukti_*.txt` | 2 |
 | `app/` | Aplikasi web Flask: login per peran, CRUD, pencarian + pagination, transaksi, laporan. Lihat `app/README.md` | 3 |
 | `DIAGRAM ARSITEKTUR/` | Diagram arsitektur (frontend, backend, MySQL, tempat backup) | 3 |
 | `jmeter/` | Rencana uji `rencana.jmx`, pembuat data uji `buat_data_uji.py`, ringkasan hasil | 4 |
 | `BACKUP/` | Skrip backup terjadwal (`skrip/`) dan rencana 3-2-1 (`RENCANA_BACKUP.md`) | 5 |
 | `app/rute_demo.py` | Mode demo SQL Injection (rentan vs aman), aktif hanya saat `DEMO_SQLI=1` di localhost | 6 |
-| `Laporan_Tugas_Besar_SBD_Kelompok4.docx` | Laporan lengkap 8 BAB | 1-6 |
+| Laporan (PDF, 8 BAB) | Dikumpulkan lewat LMS, tidak disimpan di repo ini | 1-6 |
 
 ## Menjalankan singkat
 
 1. Buat database: jalankan `SCHEMA/schema.sql` di MySQL 8 (Laragon).
 2. Buat dan muat data: `python generate.py`, lalu `python muat.py` di `GENERATOR DATA/generator/`.
+   Setelah itu jalankan `SCHEMA/indeks_tahap4.sql`.
 3. Jalankan aplikasi: ikuti `app/README.md` (`pip install -r requirements.txt`, `python siapkan.py`, `python app.py`).
 4. Uji beban: buka `jmeter/rencana.jmx` di Apache JMeter 5.6.3 (data uji dibuat ulang dengan `jmeter/buat_data_uji.py`).
 

@@ -41,7 +41,8 @@ def cek(nama, kondisi, rincian=""):
 def root():
     p = basisdata.parameter_koneksi()
     p.update(user="root", password=os.environ.get("DB_ROOT_PASSWORD", ""), database="klinik_kesehatan")
-    return pymysql.connect(**p, autocommit=True)
+    # Variabel sesi diisi NULL secara eksplisit (sama seperti aplikasi) agar trigger audit tidak memakai nilai sisa sesi lain
+    return pymysql.connect(**p, autocommit=True, init_command="SET @id_pengguna_aktif = NULL, @alamat_ip_aktif = NULL")
 
 
 def q(sql, par=()):

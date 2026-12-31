@@ -1,0 +1,5 @@
+.env
+akun_demo.csv
+__pycache__/
+*.pyc
+.venv/

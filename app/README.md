@@ -5,7 +5,8 @@ satu transaksi multi-tabel, dan halaman laporan.
 
 ## Menjalankan (Windows, Laragon)
 
-1. Pastikan MySQL Laragon menyala dan data sudah dimuat (Tahap 1 dan 2).
+1. Pastikan MySQL Laragon menyala dan data sudah dimuat (Tahap 1 dan 2), lalu jalankan `SCHEMA/indeks_tahap4.sql` sekali
+   (indeks tanggal untuk pencarian rekam medis).
 2. Di folder `app`:
    ```
    pip install -r requirements.txt
@@ -59,20 +60,28 @@ font berlisensi OFL (`static/fonts/LISENSI-FONT.txt`).
 ## Docker (opsional, belum diuji)
 
 `Dockerfile` dan `docker-compose.yml` adalah kerangka untuk MySQL 8 + aplikasi. Jalur yang sudah diuji adalah Laragon di atas.
-`docker compose up` memuat `../SCHEMA/schema.sql` dan membuat akun `app_klinik@'%'` (`docker/02-akun-app.sh`) secara otomatis.
-Data lalu dimuat dengan `muat.py --port 3307` dan akun login dibuat dengan `siapkan.py --port 3307 --host-akun %`.
-Periksa sendiri sebelum dipakai di demo.
+Susunan compose sudah diperiksa dengan `docker compose config`, tetapi container-nya belum pernah dijalankan.
+
+1. Salin `.env.contoh` menjadi `.env`, lalu isi `DB_ROOT_PASSWORD`, `DB_PASSWORD`, dan `SECRET_KEY`.
+2. Di PowerShell, dari folder `app`: `$env:KUNCI_ENKRIPSI = "kunci-anda"` lalu `docker compose up -d --build`.
+   MySQL memuat `../SCHEMA/schema.sql` dan membuat akun `app_klinik@'%'` (`docker/02-akun-app.sh`) secara otomatis;
+   aplikasi menunggu sampai MySQL siap.
+3. Muat data dari terminal yang sama (butuh `mysql` client dan CSV hasil `generate.py`):
+   `$env:MYSQL_PWD = "kata-sandi-root"` lalu `python "../GENERATOR DATA/generator/muat.py" --port 3307`.
+4. Jalankan `../SCHEMA/indeks_tahap4.sql` di MySQL port 3307.
+5. Buat akun login: `python siapkan.py --port 3307 --host-akun %`, lalu buka http://127.0.0.1:5000.
 
 ## Catatan desain yang perlu dipahami
 
 - **Transaksi pemeriksaan**: `SELECT ... FOR UPDATE` mengunci baris obat, stok dicek, lalu dikurangi. Obat diproses urut menurut kode
   agar dua dokter tidak saling mengunci (deadlock). Bila apa pun gagal, `ROLLBACK` membatalkan semuanya.
 - **Pagination**: `LIMIT 21 OFFSET ...` (21 baris untuk tahu ada halaman berikut tanpa `COUNT(*)` di 5 juta baris). Halaman dibatasi 500.
-- **Belum ada indeks komposit** sengaja: dibuat di Tahap 4 setelah ada bukti `EXPLAIN` sebelum dan sesudah. Beberapa filter
-  (nama dokter, tanggal dengan filter lain, laporan) akan terasa lambat sampai itu.
+- **Indeks tanggal** `idx_rekam_tanggal` ditambahkan di Tahap 4 setelah ada bukti `EXPLAIN` sebelum dan sesudah, jadi dipisah
+  dari `schema.sql` (`SCHEMA/indeks_tahap4.sql`). Laporan agregasi tetap membaca jutaan baris sehingga terasa lebih lambat.
 - **Audit**: trigger database mencatat UPDATE `obat` dan `pembayaran`; aplikasi mencatat INSERT/DELETE pasien/obat serta LOGIN,
   LOGIN_GAGAL. Variabel sesi `@id_pengguna_aktif` dan `@alamat_ip_aktif` diisi tiap permintaan agar trigger tahu pelakunya.
-- Semua query memakai parameter `%s`. Demo SQL injection (kasus rentan sengaja) akan ada di Tahap 6, terpisah dari aplikasi ini.
+- Semua query memakai parameter `%s`. Demo SQL injection (kasus rentan sengaja, Tahap 6) ada di `rute_demo.py`
+  dan hanya aktif bila `DEMO_SQLI=1`.
 
 ## Pengujian
 
