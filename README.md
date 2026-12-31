@@ -20,7 +20,7 @@ Demo menampilkan: aplikasi berjalan, stress test JMeter (mode non-GUI), simulasi
 
 [![Unduh video demo](gambar/02_dasbor.png)](https://github.com/sy2hrl/Tubes-SBD-KLINIK-KESEHATAN-KEL4/raw/main/demo_video.mp4)
 
-⬇️ **Klik gambar di atas untuk mengunduh video demo** (MP4, ~44 MB), lalu putar di komputer.
+⬇️ **Klik gambar di atas untuk mengunduh video demo** (MP4, ~34 MB), lalu putar di komputer.
 
 ## Entity Relationship Diagram (ERD)
 
